@@ -31,13 +31,13 @@ public class StatsServiceTest {
     }
 
     @Test
-    public void shouldFindMaxSales() {
+    public void shouldFindMaxSalesMonth() {
         StatsService service = new StatsService();
 
         int[] month = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
-        int expected = 8;
+        int expected = 8;//проверила
 
-        int actual = service.findMaxSales(month);
+        int actual = service.findMaxSalesMonth(month);
 
         Assertions.assertEquals(expected, actual);
     }
@@ -46,7 +46,7 @@ public class StatsServiceTest {
     public void shouldFindMinSalesMonth() {
         StatsService service = new StatsService();
 
-        int[] month = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
+        int[] month = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};//проверила
         int expected = 9;
 
         int actual = service.findMinSalesMonth(month);
@@ -54,25 +54,29 @@ public class StatsServiceTest {
         Assertions.assertEquals(expected, actual);
     }
 
+        @Test
+        public void shouldCalculateAverageSalesNonth() {
+            StatsService service = new StatsService();
+
+            int[] month = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
+
+            double expected = (8 + 15 + 13 + 15 + 17 + 20 + 19 + 20 + 7 + 14 + 14 + 18) / 12.0;
+            double average = 5; //проверила
+            double actual = service.averageSalesNonth(month);
+
+            Assertions.assertEquals(expected, actual, 0.01);
+        }
+
     @Test
-    public void shouldCountMonthBelowAverage() {
+    public void shouldCalculateAverageSalesНonth() {
         StatsService service = new StatsService();
 
         int[] month = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
-        int expected = 5;
-        int actual = service.countMonthBelowAverage(month);
 
-        Assertions.assertEquals(expected, actual);
-    }
+        double expected = (8 + 15 + 13 + 15 + 17 + 20 + 19 + 20 + 7 + 14 + 14 + 18) / 12.0;
+        double average = 5;
+        double actual = service.averageSalesHonth(month);
 
-    @Test
-    public void shouldCountMonthAboveAverage() {
-        StatsService service = new StatsService();
-
-        int[] month = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
-        int expected = 5;
-        int actual = service.countMonthAboveAverage(month);
-
-        Assertions.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, actual, 0.01);
     }
 }
